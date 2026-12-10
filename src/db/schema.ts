@@ -305,3 +305,19 @@ export const userBadges = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.badgeId] })],
 )
+
+/**
+ * Semaines pour lesquelles des conditions adaptées au niveau existaient dans la zone de
+ * l'utilisateur (relevé à chaque consultation) : sert à « geler » la série hebdomadaire.
+ */
+export const userWeeks = sqliteTable(
+  'user_weeks',
+  {
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    weekStart: integer('week_start').notNull(),
+    hadAdapted: integer('had_adapted', { mode: 'boolean' }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.weekStart] })],
+)

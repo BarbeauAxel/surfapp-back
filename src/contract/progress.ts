@@ -15,7 +15,13 @@ export const BadgeSchema = z
   .openapi('Badge')
 
 export const WeekStatusSchema = z
-  .object({ label: z.string(), state: z.enum(['done', 'frozen', 'pending']) })
+  .object({
+    label: z.string(),
+    state: z.enum(['done', 'frozen', 'pending', 'missed']).openapi({
+      description:
+        '« missed » : semaine passée sans session alors que des conditions adaptées existaient (écart avec le front)',
+    }),
+  })
   .openapi('WeekStatus')
 
 export const ProgressSchema = z

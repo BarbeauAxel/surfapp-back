@@ -6,14 +6,13 @@ import { BestChoiceSchema, BoardRankingSchema } from '../contract/spots'
 import { getDb } from '../db/client'
 import { listSpotsAtSlot } from '../db/queries'
 import { forecasts, tideExtremes } from '../db/schema'
-import { BEST_CHOICE_CONFIG as BC } from '../engine/config'
-import { isAboveLevel, pickBestChoice, tideStateAt } from '../engine'
+import { pickBestChoice, tideStateAt } from '../engine'
+import { candidatesFor } from '../lib/best'
 import { notFound } from '../lib/errors'
 import { buildBoardAdvice } from '../lib/boardAdvice'
-import { haversineKm } from '../lib/geo'
 import { compassLabel } from '../lib/labels'
 import { toSummary } from '../lib/summary'
-import { HOUR, nearestSlot, paris, slotsBetween } from '../lib/time'
+import { HOUR, nearestSlot, paris } from '../lib/time'
 import { loadViewer } from '../lib/viewer'
 import type { AppEnv } from '../types'
 
@@ -58,18 +57,6 @@ const ranking = createRoute({
 
 const atMs = (at: string | undefined) => (at ? Date.parse(at) : Date.now())
 
-/** Créneaux de jour des prochaines heures ; à défaut, le prochain créneau de jour. */
-function daytimeWindow(at: number): number[] {
-  const isDay = (t: number) => {
-    const h = new Date(t).getUTCHours()
-    return h >= BC.dayStartHourUtc && h <= BC.dayEndHourUtc
-  }
-  const inWindow = slotsBetween(at - 1.5 * HOUR, at + BC.windowHours * HOUR).filter(isDay)
-  if (inWindow.length) return inWindow
-  const next = slotsBetween(at, at + 36 * HOUR).find(isDay)
-  return next ? [next] : []
-}
-
 export const personalRoutes = new OpenAPIHono<AppEnv>()
 personalRoutes.use('/api/spots/best-choice', authRequired)
 personalRoutes.use('/api/spots/:id/board-ranking', authRequired)
@@ -78,44 +65,17 @@ personalRoutes.openapi(bestChoice, async (c) => {
   const db = getDb(c.env.DB)
   const viewer = await loadViewer(c, db, {})
   const at = atMs(c.req.valid('query').at)
-  const window = daytimeWindow(at)
+  const { window, candidates } = await candidatesFor(db, viewer, at)
   if (window.length === 0) throw notFound('Pas de créneau de jour dans les prévisions.')
-
-  const perSlot = await Promise.all(window.map((slot) => listSpotsAtSlot(db, slot)))
-  // Score moyen sur le créneau ; taille effective = maximum (pour juger le niveau).
-  const bySpot = new Map<
-    string,
-    { rows: (typeof perSlot)[number]; scores: number[]; maxWave: number }
-  >()
-  perSlot.forEach((rows) =>
-    rows.forEach((r) => {
-      if (!r.score) return
-      const e = bySpot.get(r.spot.id) ?? { rows: [], scores: [], maxWave: 0 }
-      e.rows.push(r)
-      e.scores.push(r.score.score)
-      e.maxWave = Math.max(e.maxWave, r.score.effectiveWaveMax)
-      bySpot.set(r.spot.id, e)
-    }),
-  )
-  const level = viewer.level ?? 'intermediaire'
-  const candidates = [...bySpot.values()].map((e) => {
-    const row = e.rows[0]!
-    const dist = viewer.ref
-      ? haversineKm(viewer.ref.lat, viewer.ref.lon, row.spot.lat, row.spot.lon)
-      : 0
-    return {
-      id: row.spot.id,
-      score: e.scores.reduce((a, b) => a + b, 0) / e.scores.length,
-      aboveLevel: isAboveLevel(level, row.spot, e.maxWave),
-      distanceKm: dist,
-      rows: e.rows,
-    }
-  })
   const best = pickBestChoice(candidates, viewer.maxDistanceKm)
   if (!best) throw notFound('Aucun spot adapté à ton niveau dans ta zone pour le moment.')
   // Créneau représentatif : celui du meilleur score du spot retenu.
-  const row = best.rows.reduce((a, b) => (b.score!.score > a.score!.score ? b : a))
-  const slot = window[perSlot.findIndex((rs) => rs.some((r) => r === row))]!
+  const bestIdx = best.rows.reduce(
+    (bi, r, i) => (r.score!.score > best.rows[bi]!.score!.score ? i : bi),
+    0,
+  )
+  const row = best.rows[bestIdx]!
+  const slot = window[best.slotIndex[bestIdx]!]!
 
   const [fc, ext] = await Promise.all([
     db
