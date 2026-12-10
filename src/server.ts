@@ -2,6 +2,7 @@ import { createApp, openApiInfo } from './app'
 import { healthRoutes } from './routes/health'
 import { regionRoutes } from './routes/regions'
 import { authRoutes } from './routes/auth'
+import { boardRoutes } from './routes/boards'
 import { googleRoutes } from './routes/google'
 import { meRoutes } from './routes/me'
 import { spotRoutes } from './routes/spots'
@@ -13,6 +14,7 @@ export function buildApp() {
   app.route('/', authRoutes)
   app.route('/', googleRoutes)
   app.route('/', meRoutes)
+  app.route('/', boardRoutes)
   app.route('/', spotRoutes)
   app.doc('/api/openapi.json', openApiInfo)
   return app
