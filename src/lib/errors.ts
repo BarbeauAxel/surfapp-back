@@ -2,13 +2,20 @@ export type ErrorStatus = 400 | 401 | 403 | 404 | 409 | 413 | 429 | 500 | 503
 
 /** Erreur métier : convertie en { error: { code, message } } par le gestionnaire d'erreurs. */
 export class ApiError extends Error {
+  readonly status: ErrorStatus
+  readonly code: string
+  readonly headers?: Record<string, string>
+
   constructor(
-    readonly status: ErrorStatus,
-    readonly code: string,
+    status: ErrorStatus,
+    code: string,
     message: string,
-    readonly headers?: Record<string, string>,
+    headers?: Record<string, string>,
   ) {
     super(message)
+    this.status = status
+    this.code = code
+    this.headers = headers
   }
 }
 

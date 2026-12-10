@@ -23,11 +23,15 @@ export class ConsoleMailer implements Mailer {
 
 /** Production : API Resend via fetch (aucune dépendance). */
 export class ResendMailer implements Mailer {
-  constructor(
-    private readonly apiKey: string,
-    private readonly from: string,
-    private readonly fetcher: typeof fetch = fetch,
-  ) {}
+  private readonly apiKey: string
+  private readonly from: string
+  private readonly fetcher: typeof fetch
+
+  constructor(apiKey: string, from: string, fetcher: typeof fetch = fetch) {
+    this.apiKey = apiKey
+    this.from = from
+    this.fetcher = fetcher
+  }
 
   async send(m: MailMessage) {
     const res = await this.fetcher('https://api.resend.com/emails', {
