@@ -230,7 +230,7 @@ function buildReasons(
         2,
         {
           positive: false,
-          text: `Marée peu favorable : le spot marche mieux à marée ${tideIdealLabel[spot.idealTide]}`,
+          text: `Marée peu favorable : le spot marche mieux ${tideIdealLabel[spot.idealTide]}`,
         },
       ])
   }

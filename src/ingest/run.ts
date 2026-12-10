@@ -105,6 +105,8 @@ export async function runIngest(
     }))
     const { marine, weather } = await fetchBatch(points, opts.fetcher ?? fetch, timeoutMs)
 
+    // Section purement CPU (aucune attente) : chronométrée pour le suivi du budget des 10 ms.
+    const t0 = performance.now()
     const fRows: unknown[][] = []
     const sRows: unknown[][] = []
     const tRows: unknown[][] = []
@@ -179,6 +181,7 @@ export async function runIngest(
       })
     })
 
+    const cpuComputeMs = performance.now() - t0
     const ids = batch.map((s) => s.id)
     const inList = ids.map(() => '?').join(',')
     const stmts: D1PreparedStatement[] = [
@@ -237,6 +240,7 @@ export async function runIngest(
          ON CONFLICT(id) DO UPDATE SET cursor=excluded.cursor, last_run_at=excluded.last_run_at, last_success_at=excluded.last_success_at, last_error=NULL`,
       ).bind((cursor + n) % all.length, now, now),
     ]
+    const cpuBuildMs = performance.now() - t0 - cpuComputeMs
     await env.DB.batch(stmts)
     Object.assign(result, {
       ok: true,
@@ -248,6 +252,8 @@ export async function runIngest(
       JSON.stringify({
         event: 'ingest',
         ok: true,
+        cpuComputeMs: Math.round(cpuComputeMs * 100) / 100,
+        cpuBuildMs: Math.round(cpuBuildMs * 100) / 100,
         spots: result.spots,
         forecasts: fRows.length,
         scores: sRows.length,

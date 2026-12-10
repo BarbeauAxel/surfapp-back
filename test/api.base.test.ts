@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { app } from '../src/server'
+import { call } from './http'
 import { seedReference } from './helpers'
 
 const get = (path: string, init?: RequestInit) => app.request(path, init, env)
@@ -86,5 +87,19 @@ describe('socle API', () => {
     expect(doc.openapi).toMatch(/^3\./)
     expect(doc.paths['/api/regions']).toBeDefined()
     expect(doc.components.securitySchemes.bearerAuth.scheme).toBe('bearer')
+  })
+})
+
+describe('route d’exploitation /api/admin/ingest', () => {
+  it('404 tant que ADMIN_TOKEN n’est pas défini, 401 si mauvais jeton, absente d’OpenAPI', async () => {
+    const off = await call('POST', '/api/admin/ingest')
+    expect(off.status).toBe(404)
+    const bad = await call('POST', '/api/admin/ingest', {
+      env: { ADMIN_TOKEN: 'secret-test' },
+      headers: { 'X-Admin-Token': 'autre' },
+    })
+    expect(bad.status).toBe(401)
+    const doc = (await (await get('/api/openapi.json')).json()) as any
+    expect(Object.keys(doc.paths).some((p) => p.includes('admin'))).toBe(false)
   })
 })

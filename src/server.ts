@@ -1,6 +1,7 @@
 import { createApp, openApiInfo } from './app'
 import { healthRoutes } from './routes/health'
 import { regionRoutes } from './routes/regions'
+import { adminRoutes } from './routes/admin'
 import { authRoutes } from './routes/auth'
 import { boardRoutes } from './routes/boards'
 import { favoriteRoutes } from './routes/favorites'
@@ -14,6 +15,7 @@ import { spotRoutes } from './routes/spots'
 export function buildApp() {
   const app = createApp()
   app.route('/', healthRoutes)
+  app.route('/', adminRoutes)
   app.route('/', regionRoutes)
   app.route('/', authRoutes)
   app.route('/', googleRoutes)

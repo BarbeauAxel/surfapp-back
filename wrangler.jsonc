@@ -18,7 +18,7 @@
     "ENVIRONMENT": "development",
     "FRONT_URL": "http://localhost:5173",
     "ALLOWED_ORIGINS": "https://surfapp-front.pages.dev,http://localhost:5173",
-    "INGEST_BATCH_SIZE": "10",
+    "INGEST_BATCH_SIZE": "3",
     "OPEN_METEO_TIMEOUT_MS": "8000",
   },
 }

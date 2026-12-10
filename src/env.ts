@@ -10,5 +10,7 @@ export interface Bindings {
   GOOGLE_CLIENT_ID?: string
   GOOGLE_CLIENT_SECRET?: string
   RESEND_API_KEY?: string
+  /** Secret facultatif : active POST /api/admin/ingest. */
+  ADMIN_TOKEN?: string
   MAIL_FROM?: string
 }
