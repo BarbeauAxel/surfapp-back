@@ -25,12 +25,9 @@ export const SpotSummarySchema = z
     regionId: z.string(),
     latitude: z.number(),
     longitude: z.number(),
-    score: z
-      .number()
-      .nullable()
-      .openapi({
-        description: '0–10 ; null tant que les prévisions ne sont pas encore calculées',
-      }),
+    score: z.number().nullable().openapi({
+      description: '0–10 ; null tant que les prévisions ne sont pas encore calculées',
+    }),
     quality: QualitySchema.nullable(),
     waveMin: z.number().nullable(),
     waveMax: z.number().nullable(),

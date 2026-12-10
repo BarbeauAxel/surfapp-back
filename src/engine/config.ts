@@ -179,3 +179,23 @@ export const BEST_CHOICE_CONFIG = {
   dayStartHourUtc: 6,
   dayEndHourUtc: 20,
 }
+
+/** Libellés d'affichage (seuils, sans logique de score). */
+export const LABEL_CONFIG = {
+  /** Température de l'eau (°C) → équipement : première ligne dont le seuil est dépassé. */
+  wetsuit: [
+    [22, 'Shorty ou lycra'],
+    [18, 'Combi 3/2 mm'],
+    [15, 'Combi 4/3 mm'],
+    [12, 'Combi 4/3 mm, chaussons'],
+    [-99, 'Combi 5/4 mm, cagoule'],
+  ] as [number, string][],
+  /** Taille effective moyenne (m) → libellé. */
+  waveSize: [
+    [2.5, 'Taille surcote et plus'],
+    [1.7, 'Taille tête à surcote'],
+    [1.1, 'Taille épaule à tête'],
+    [0.6, 'Taille genou à taille'],
+    [-1, 'Quasi plat'],
+  ] as [number, string][],
+}

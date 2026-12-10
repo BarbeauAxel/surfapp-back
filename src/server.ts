@@ -1,11 +1,13 @@
 import { createApp, openApiInfo } from './app'
 import { healthRoutes } from './routes/health'
 import { regionRoutes } from './routes/regions'
+import { spotRoutes } from './routes/spots'
 
 export function buildApp() {
   const app = createApp()
   app.route('/', healthRoutes)
   app.route('/', regionRoutes)
+  app.route('/', spotRoutes)
   app.doc('/api/openapi.json', openApiInfo)
   return app
 }

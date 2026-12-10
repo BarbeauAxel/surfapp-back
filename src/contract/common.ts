@@ -38,11 +38,7 @@ export const authErrors = {
 export const bearerSecurity = [{ bearerAuth: [] }]
 
 /** Instant ISO 8601 (paramètre « at »). */
-export const AtQuery = z
-  .string()
-  .datetime({ offset: true })
-  .optional()
-  .openapi({
-    description: 'Instant ISO 8601 (défaut : maintenant)',
-    example: '2026-12-10T14:00:00Z',
-  })
+export const AtQuery = z.string().datetime({ offset: true }).optional().openapi({
+  description: 'Instant ISO 8601 (défaut : maintenant)',
+  example: '2026-12-10T14:00:00Z',
+})
