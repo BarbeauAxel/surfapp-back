@@ -3,3 +3,4 @@ node_modules
 migrations/meta
 openapi.json
 package-lock.json
+seed/spots.ts

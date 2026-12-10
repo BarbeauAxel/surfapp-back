@@ -1,0 +1,584 @@
+{
+  "siouville": {
+    "lat": 49.56,
+    "lon": -1.8808,
+    "shifts": 0,
+    "ok": true
+  },
+  "sciotot": {
+    "lat": 49.49,
+    "lon": -1.8908,
+    "shifts": 0,
+    "ok": true
+  },
+  "vauville": {
+    "lat": 49.6217,
+    "lon": -1.8708,
+    "shifts": 0,
+    "ok": true
+  },
+  "surtainville": {
+    "lat": 49.4,
+    "lon": -1.8507,
+    "shifts": 0,
+    "ok": true
+  },
+  "etretat": {
+    "lat": 49.72,
+    "lon": 0.1732,
+    "shifts": 0,
+    "ok": true
+  },
+  "quiberville": {
+    "lat": 49.9193,
+    "lon": 0.942,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-havre": {
+    "lat": 49.4832,
+    "lon": 0.0611,
+    "shifts": 0,
+    "ok": true
+  },
+  "hardelot": {
+    "lat": 50.6317,
+    "lon": 1.5386,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-touquet": {
+    "lat": 50.52,
+    "lon": 1.5485,
+    "shifts": 0,
+    "ok": true
+  },
+  "wimereux": {
+    "lat": 50.77,
+    "lon": 1.5684,
+    "shifts": 0,
+    "ok": true
+  },
+  "malo-les-bains": {
+    "lat": 51.0697,
+    "lon": 2.3945,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-torche": {
+    "lat": 47.8232,
+    "lon": -4.378,
+    "shifts": 0,
+    "ok": true
+  },
+  "tronoen": {
+    "lat": 47.8532,
+    "lon": -4.388,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-palue": {
+    "lat": 48.2,
+    "lon": -4.57,
+    "shifts": 0,
+    "ok": true
+  },
+  "lostmarc-h": {
+    "lat": 48.22,
+    "lon": -4.65,
+    "shifts": 0,
+    "ok": true
+  },
+  "petit-minou": {
+    "lat": 48.3171,
+    "lon": -4.643,
+    "shifts": 0,
+    "ok": true
+  },
+  "blancs-sablons": {
+    "lat": 48.36,
+    "lon": -4.8101,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-dossen": {
+    "lat": 48.7393,
+    "lon": -4.0478,
+    "shifts": 0,
+    "ok": true
+  },
+  "les-rosaires": {
+    "lat": 48.5688,
+    "lon": -2.7597,
+    "shifts": 0,
+    "ok": true
+  },
+  "guidel-plages": {
+    "lat": 47.7412,
+    "lon": -3.5302,
+    "shifts": 0,
+    "ok": true
+  },
+  "gavres": {
+    "lat": 47.6712,
+    "lon": -3.3602,
+    "shifts": 0,
+    "ok": true
+  },
+  "erdeven-kerhillio": {
+    "lat": 47.6212,
+    "lon": -3.2102,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-guerite": {
+    "lat": 47.5836,
+    "lon": -3.157,
+    "shifts": 0,
+    "ok": true
+  },
+  "penthievre": {
+    "lat": 47.5332,
+    "lon": -3.1578,
+    "shifts": 0,
+    "ok": true
+  },
+  "port-blanc-quiberon": {
+    "lat": 47.4671,
+    "lon": -3.1827,
+    "shifts": 0,
+    "ok": true
+  },
+  "sables-d-or": {
+    "lat": 48.6593,
+    "lon": -2.4022,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-sauzaie": {
+    "lat": 46.62,
+    "lon": -1.8991,
+    "shifts": 0,
+    "ok": true
+  },
+  "sauveterre": {
+    "lat": 46.53,
+    "lon": -1.8691,
+    "shifts": 0,
+    "ok": true
+  },
+  "l-aubraie": {
+    "lat": 46.4948,
+    "lon": -1.8081,
+    "shifts": 0,
+    "ok": true
+  },
+  "les-dunes": {
+    "lat": 46.63,
+    "lon": -1.8891,
+    "shifts": 0,
+    "ok": true
+  },
+  "tanchet": {
+    "lat": 46.4636,
+    "lon": -1.7667,
+    "shifts": 0,
+    "ok": true
+  },
+  "les-conches": {
+    "lat": 46.3859,
+    "lon": -1.5205,
+    "shifts": 0,
+    "ok": true
+  },
+  "grande-plage-st-gilles": {
+    "lat": 46.6848,
+    "lon": -1.9582,
+    "shifts": 0,
+    "ok": true
+  },
+  "bud-bud": {
+    "lat": 46.3636,
+    "lon": -1.5366,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-terriere": {
+    "lat": 46.3212,
+    "lon": -1.4499,
+    "shifts": 0,
+    "ok": true
+  },
+  "grande-plage-sables": {
+    "lat": 46.4712,
+    "lon": -1.7999,
+    "shifts": 0,
+    "ok": true
+  },
+  "saint-jean-de-monts": {
+    "lat": 46.7883,
+    "lon": -2.0891,
+    "shifts": 0,
+    "ok": true
+  },
+  "notre-dame-de-monts": {
+    "lat": 46.84,
+    "lon": -2.1692,
+    "shifts": 0,
+    "ok": true
+  },
+  "jard-sur-mer": {
+    "lat": 46.3959,
+    "lon": -1.6005,
+    "shifts": 0,
+    "ok": true
+  },
+  "noirmoutier-sableaux": {
+    "lat": 47.01,
+    "lon": -2.2954,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-baule": {
+    "lat": 47.2607,
+    "lon": -2.3824,
+    "shifts": 0,
+    "ok": true
+  },
+  "pornic-la-source": {
+    "lat": 47.0885,
+    "lon": -2.1241,
+    "shifts": 0,
+    "ok": true
+  },
+  "conche-des-baleines": {
+    "lat": 46.2435,
+    "lon": -1.5885,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-couarde": {
+    "lat": 46.1965,
+    "lon": -1.4585,
+    "shifts": 0,
+    "ok": true
+  },
+  "chassiron": {
+    "lat": 46.05,
+    "lon": -1.425,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-platin": {
+    "lat": 45.97,
+    "lon": -1.4088,
+    "shifts": 0,
+    "ok": true
+  },
+  "gatseau": {
+    "lat": 45.8265,
+    "lon": -1.2683,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-palmyre": {
+    "lat": 45.7,
+    "lon": -1.2186,
+    "shifts": 0,
+    "ok": true
+  },
+  "ronce-les-bains": {
+    "lat": 45.79,
+    "lon": -1.2487,
+    "shifts": 0,
+    "ok": true
+  },
+  "pontaillac": {
+    "lat": 45.6115,
+    "lon": -1.0759,
+    "shifts": 0,
+    "ok": true
+  },
+  "lacanau-ocean": {
+    "lat": 45.0017,
+    "lon": -1.2282,
+    "shifts": 0,
+    "ok": true
+  },
+  "carcans-plage": {
+    "lat": 45.1017,
+    "lon": -1.2282,
+    "shifts": 0,
+    "ok": true
+  },
+  "montalivet": {
+    "lat": 45.3717,
+    "lon": -1.1884,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-porge-ocean": {
+    "lat": 44.8917,
+    "lon": -1.2481,
+    "shifts": 0,
+    "ok": true
+  },
+  "soulac-l-amelie": {
+    "lat": 45.4917,
+    "lon": -1.1784,
+    "shifts": 0,
+    "ok": true
+  },
+  "cap-ferret": {
+    "lat": 44.6417,
+    "lon": -1.288,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-grand-crohot": {
+    "lat": 44.7817,
+    "lon": -1.2781,
+    "shifts": 0,
+    "ok": true
+  },
+  "hourtin-plage": {
+    "lat": 45.2317,
+    "lon": -1.1983,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-gurp": {
+    "lat": 45.4217,
+    "lon": -1.1984,
+    "shifts": 0,
+    "ok": true
+  },
+  "pyla-sur-mer": {
+    "lat": 44.58,
+    "lon": -1.2681,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-graviere": {
+    "lat": 43.6717,
+    "lon": -1.4675,
+    "shifts": 0,
+    "ok": true
+  },
+  "les-estagnots": {
+    "lat": 43.6917,
+    "lon": -1.4676,
+    "shifts": 0,
+    "ok": true
+  },
+  "les-bourdaines": {
+    "lat": 43.7017,
+    "lon": -1.4676,
+    "shifts": 0,
+    "ok": true
+  },
+  "les-casernes": {
+    "lat": 43.6617,
+    "lon": -1.4675,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-centrale": {
+    "lat": 43.6717,
+    "lon": -1.4675,
+    "shifts": 0,
+    "ok": true
+  },
+  "santocha": {
+    "lat": 43.6517,
+    "lon": -1.4675,
+    "shifts": 0,
+    "ok": true
+  },
+  "le-prevent": {
+    "lat": 43.6417,
+    "lon": -1.4675,
+    "shifts": 0,
+    "ok": true
+  },
+  "ondres-plage": {
+    "lat": 43.5735,
+    "lon": -1.4872,
+    "shifts": 0,
+    "ok": true
+  },
+  "vieux-boucau": {
+    "lat": 43.7917,
+    "lon": -1.4276,
+    "shifts": 0,
+    "ok": true
+  },
+  "moliets-plage": {
+    "lat": 43.8517,
+    "lon": -1.4176,
+    "shifts": 0,
+    "ok": true
+  },
+  "lit-et-mixe": {
+    "lat": 44.0317,
+    "lon": -1.3577,
+    "shifts": 0,
+    "ok": true
+  },
+  "contis-plage": {
+    "lat": 44.0917,
+    "lon": -1.3477,
+    "shifts": 0,
+    "ok": true
+  },
+  "mimizan-plage": {
+    "lat": 44.2117,
+    "lon": -1.3178,
+    "shifts": 0,
+    "ok": true
+  },
+  "biscarrosse-plage": {
+    "lat": 44.4417,
+    "lon": -1.2779,
+    "shifts": 0,
+    "ok": true
+  },
+  "cote-des-basques": {
+    "lat": 43.4752,
+    "lon": -1.5966,
+    "shifts": 0,
+    "ok": true
+  },
+  "grande-plage-biarritz": {
+    "lat": 43.494,
+    "lon": -1.5829,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-barre": {
+    "lat": 43.5285,
+    "lon": -1.565,
+    "shifts": 0,
+    "ok": true
+  },
+  "les-cavaliers": {
+    "lat": 43.5135,
+    "lon": -1.5772,
+    "shifts": 0,
+    "ok": true
+  },
+  "chambre-d-amour": {
+    "lat": 43.5035,
+    "lon": -1.5772,
+    "shifts": 0,
+    "ok": true
+  },
+  "marinella": {
+    "lat": 43.5085,
+    "lon": -1.5802,
+    "shifts": 0,
+    "ok": true
+  },
+  "milady": {
+    "lat": 43.4702,
+    "lon": -1.5946,
+    "shifts": 0,
+    "ok": true
+  },
+  "parlementia": {
+    "lat": 43.4415,
+    "lon": -1.6326,
+    "shifts": 0,
+    "ok": true
+  },
+  "avalanche-guethary": {
+    "lat": 43.4365,
+    "lon": -1.6326,
+    "shifts": 0,
+    "ok": true
+  },
+  "erretegia": {
+    "lat": 43.45,
+    "lon": -1.6239,
+    "shifts": 0,
+    "ok": true
+  },
+  "bidart-plage": {
+    "lat": 43.4448,
+    "lon": -1.6179,
+    "shifts": 0,
+    "ok": true
+  },
+  "lafitenia": {
+    "lat": 43.4129,
+    "lon": -1.6711,
+    "shifts": 0,
+    "ok": true
+  },
+  "hendaye": {
+    "lat": 43.3873,
+    "lon": -1.7938,
+    "shifts": 0,
+    "ok": true
+  },
+  "almanarre": {
+    "lat": 43.0212,
+    "lon": 6.1206,
+    "shifts": 0,
+    "ok": true
+  },
+  "lido-sete": {
+    "lat": 43.3827,
+    "lon": 3.6638,
+    "shifts": 0,
+    "ok": true
+  },
+  "la-franqui": {
+    "lat": 42.9232,
+    "lon": 3.0657,
+    "shifts": 0,
+    "ok": true
+  },
+  "prado-marseille": {
+    "lat": 43.2471,
+    "lon": 5.349,
+    "shifts": 0,
+    "ok": true
+  },
+  "carro": {
+    "lat": 43.3127,
+    "lon": 5.0163,
+    "shifts": 0,
+    "ok": true
+  },
+  "espiguette": {
+    "lat": 43.4803,
+    "lon": 4.1448,
+    "shifts": 0,
+    "ok": true
+  },
+  "palavas": {
+    "lat": 43.5007,
+    "lon": 3.9371,
+    "shifts": 0,
+    "ok": true
+  },
+  "gruissan": {
+    "lat": 43.0965,
+    "lon": 3.127,
+    "shifts": 0,
+    "ok": true
+  },
+  "portiragnes": {
+    "lat": 43.2647,
+    "lon": 3.3677,
+    "shifts": 0,
+    "ok": true
+  },
+  "saintes-maries": {
+    "lat": 43.4303,
+    "lon": 4.4348,
+    "shifts": 0,
+    "ok": true
+  }
+}
