@@ -17,11 +17,11 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply houle-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply houle-db --remote",
-    "seed:generate": "node scripts/gen-seed.ts",
-    "seed:verify-points": "node scripts/verify-forecast-points.ts",
+    "seed:generate": "node --import ./scripts/register.mjs scripts/gen-seed.ts",
+    "seed:verify-points": "node --import ./scripts/register.mjs scripts/verify-forecast-points.ts",
     "db:seed:local": "wrangler d1 execute houle-db --local --file seed/seed.sql",
     "db:seed:remote": "wrangler d1 execute houle-db --remote --file seed/seed.sql",
-    "openapi": "node scripts/export-openapi.ts",
+    "openapi": "node --import ./scripts/register.mjs scripts/export-openapi.ts",
     "deploy": "wrangler deploy"
   },
   "dependencies": {

@@ -193,10 +193,7 @@ export const spotScores = sqliteTable(
     reasons: text('reasons').notNull(),
     computedAt: integer('computed_at').notNull(),
   },
-  (t) => [
-    primaryKey({ columns: [t.spotId, t.time] }),
-    index('spot_scores_time').on(t.time),
-  ],
+  (t) => [primaryKey({ columns: [t.spotId, t.time] })],
 )
 
 export const tideExtremes = sqliteTable(

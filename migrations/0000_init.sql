@@ -1,3 +1,5 @@
+-- Les tables forecasts, spot_scores et tide_extremes sont WITHOUT ROWID (édité à la main après drizzle-kit generate) :
+-- une seule ligne écrite par enregistrement au lieu de deux (table + index), pour tenir dans les 100 000 lignes écrites/jour de l'offre gratuite D1.
 CREATE TABLE `auth_identities` (
 	`user_id` text NOT NULL,
 	`provider` text NOT NULL,
@@ -61,7 +63,7 @@ CREATE TABLE `forecasts` (
 	`fetched_at` integer NOT NULL,
 	PRIMARY KEY(`spot_id`, `time`),
 	FOREIGN KEY (`spot_id`) REFERENCES `spots`(`id`) ON UPDATE no action ON DELETE cascade
-);
+) WITHOUT ROWID;
 --> statement-breakpoint
 CREATE TABLE `ingest_state` (
 	`id` integer PRIMARY KEY NOT NULL,
@@ -124,9 +126,8 @@ CREATE TABLE `spot_scores` (
 	`computed_at` integer NOT NULL,
 	PRIMARY KEY(`spot_id`, `time`),
 	FOREIGN KEY (`spot_id`) REFERENCES `spots`(`id`) ON UPDATE no action ON DELETE cascade
-);
+) WITHOUT ROWID;
 --> statement-breakpoint
-CREATE INDEX `spot_scores_time` ON `spot_scores` (`time`);--> statement-breakpoint
 CREATE TABLE `spots` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,
@@ -176,7 +177,7 @@ CREATE TABLE `tide_extremes` (
 	`height` real NOT NULL,
 	PRIMARY KEY(`spot_id`, `time`),
 	FOREIGN KEY (`spot_id`) REFERENCES `spots`(`id`) ON UPDATE no action ON DELETE cascade
-);
+) WITHOUT ROWID;
 --> statement-breakpoint
 CREATE TABLE `user_badges` (
 	`user_id` text NOT NULL,
