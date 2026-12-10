@@ -6,6 +6,7 @@ import { boardRoutes } from './routes/boards'
 import { favoriteRoutes } from './routes/favorites'
 import { googleRoutes } from './routes/google'
 import { meRoutes } from './routes/me'
+import { personalRoutes } from './routes/personal'
 import { spotRoutes } from './routes/spots'
 
 export function buildApp() {
@@ -17,6 +18,7 @@ export function buildApp() {
   app.route('/', meRoutes)
   app.route('/', boardRoutes)
   app.route('/', favoriteRoutes)
+  app.route('/', personalRoutes)
   app.route('/', spotRoutes)
   app.doc('/api/openapi.json', openApiInfo)
   return app
