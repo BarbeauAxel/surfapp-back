@@ -7,7 +7,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "wrangler dev --test-scheduled",
+    "dev": "wrangler dev --test-scheduled --var ENVIRONMENT:development --var FRONT_URL:http://localhost:5173",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
@@ -22,7 +22,8 @@
     "db:seed:local": "wrangler d1 execute houle-db --local --file seed/seed.sql",
     "db:seed:remote": "wrangler d1 execute houle-db --remote --file seed/seed.sql",
     "openapi": "node --import ./scripts/register.mjs scripts/export-openapi.ts",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "ingest:bootstrap": "node --import ./scripts/register.mjs scripts/ingest-bootstrap.ts"
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.6.4",

@@ -10,13 +10,13 @@
     {
       "binding": "DB",
       "database_name": "houle-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "9ca0b17a-b0d5-4154-8f61-efd2aecb453d",
       "migrations_dir": "migrations",
     },
   ],
   "vars": {
-    "ENVIRONMENT": "development",
-    "FRONT_URL": "http://localhost:5173",
+    "ENVIRONMENT": "production",
+    "FRONT_URL": "https://surfapp-front.pages.dev",
     "ALLOWED_ORIGINS": "https://surfapp-front.pages.dev,http://localhost:5173",
     "INGEST_BATCH_SIZE": "3",
     "OPEN_METEO_TIMEOUT_MS": "8000",
