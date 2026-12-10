@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "houle-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "houle-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "vars": {
+    "ENVIRONMENT": "development",
+    "FRONT_URL": "http://localhost:5173",
+    "ALLOWED_ORIGINS": "https://surfapp-front.pages.dev,http://localhost:5173",
+    "INGEST_BATCH_SIZE": "10",
+    "OPEN_METEO_TIMEOUT_MS": "8000",
+  },
+}

@@ -1,0 +1,5 @@
+# Copier vers .dev.vars (ignoré par git) et renseigner. Ne jamais commiter de vraie valeur.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+RESEND_API_KEY=
+MAIL_FROM=
